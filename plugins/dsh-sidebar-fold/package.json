@@ -1,0 +1,41 @@
+{
+  "name": "dsh-sidebar-fold",
+  "version": "0.3.1",
+  "description": "只折叠 DSH 侧栏里的全局面板列表（插件/自动化任务/任务看板/归档对话等那一列）：在官方 nav.panelList 前插一行表头，右侧 chevron 按钮切换折叠；整栏折叠与其它区域完全不动。纯 client 半，不改宿主包。",
+  "icon": "icon.svg",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.0-rc.2"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh": ">=0.2.0-rc.2"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md"
+  ],
+  "license": "MIT",
+  "author": "dsh",
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh": {
+      "optional": true
+    }
+  }
+}

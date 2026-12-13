@@ -1,0 +1,41 @@
+{
+  "name": "dsh-newchat-composer",
+  "version": "0.1.0",
+  "description": "修 DSH 新对话页输入框发灰：输入卡 [data-composer-card] 的 ::after 在 hero 态被涂成 22% 深藏青（皮肤 maid-atelier patches.css 的 #0d193b38 ≡ rgba(13,25,59,.22)；宿主包并无此规则），而卡片带 isolation/backdrop-filter 生成层叠上下文，该负 z-index 层被关在卡片内、压在浅色底之上，整块输入框（含小盾牌按钮）呈灰蓝。修法＝把该伪元素底色置 inherit，使 hero 与聊天窗口走同一条路径；交付走宿主半的 webserver/index-inject style 行（写进交付的 <head>，两载体都早于应用挂载），浏览器半同规则降为兜底。不改宿主包、不动皮肤文件、不动 React 节点，宿主/皮肤改版即静默不生效。",
+  "icon": "icon.svg",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.0-rc.2"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh": ">=0.2.0-rc.2"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md"
+  ],
+  "license": "MIT",
+  "author": "dsh",
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh": {
+      "optional": true
+    }
+  }
+}

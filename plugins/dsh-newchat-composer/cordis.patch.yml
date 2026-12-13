@@ -1,0 +1,7 @@
+# dsh-newchat-composer bundle patch: one dual-face row.
+# Host half registers the fix as an index-injection `style` row (webserver/index-inject) so the
+# rule is in the delivered <head> before the app mounts; the client half keeps the same rule as a
+# fallback. No config keys.
+- insert:
+    - id: newchat-composer
+      name: 'dsh-newchat-composer'

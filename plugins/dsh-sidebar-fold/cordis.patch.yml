@@ -1,0 +1,8 @@
+# dsh-sidebar-fold bundle patch: one dual-face row (host no-op + dsh.client action).
+# The client registers a visible collapse/expand control into the official
+# `sidebar.footer.action` slot and calls ctx.layout.toggleSidebar() — the same
+# write chain as Mod+B and the titlebar toggle. No vendor bytes are patched.
+# No config keys.
+- insert:
+    - id: sidebar-fold
+      name: 'dsh-sidebar-fold'

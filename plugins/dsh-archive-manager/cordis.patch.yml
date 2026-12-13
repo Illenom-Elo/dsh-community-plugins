@@ -1,0 +1,9 @@
+# dsh-archive-manager bundle patch: one dual-face row (host routes/tools + dsh.client panel).
+# Restores the missing half of the official archive feature: listing archived sessions,
+# unarchiving them, and trash-based deletion — every registry mutation goes through
+# WorkspaceRegistry's own operation queue (same write chain as archiveSession).
+# No config keys here; defaults (sessionsRoot/trashRoot/projectionCacheRoot/protectSessionIds)
+# live in lib/host.js settings().
+- insert:
+    - id: archive-manager
+      name: 'dsh-archive-manager'

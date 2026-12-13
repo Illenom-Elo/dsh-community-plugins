@@ -1,0 +1,6 @@
+# dsh-account-topbar bundle patch: one dual-face row (host no-op + dsh.client browser half).
+# All behaviour lives in the client half (DOM/CSS relocation); the host half only keeps the
+# Loader entry valid. No config keys.
+- insert:
+    - id: account-topbar
+      name: 'dsh-account-topbar'

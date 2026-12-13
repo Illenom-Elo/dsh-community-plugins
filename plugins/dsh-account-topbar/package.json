@@ -1,0 +1,41 @@
+{
+  "name": "dsh-account-topbar",
+  "version": "0.2.0",
+  "description": "把侧栏底部的账号按钮（头像＋昵称）重定位到 Windows 桌面壳顶部菜单条「应用／编辑」右侧：纯浏览器侧 CSS 固定定位＋几何测量循环，不移动 React 节点、不改宿主包；无顶部菜单条（mac／网页端）时自动不生效。",
+  "icon": "icon.svg",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.0-rc.2"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh": ">=0.2.0-rc.2"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md"
+  ],
+  "license": "MIT",
+  "author": "dsh",
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh": {
+      "optional": true
+    }
+  }
+}

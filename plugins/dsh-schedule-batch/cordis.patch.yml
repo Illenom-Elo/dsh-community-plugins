@@ -1,0 +1,8 @@
+# dsh-schedule-batch bundle patch: one dual-face row (host no-op + dsh.client overlay).
+# All behaviour lives in the client half: when the active main panel is `schedules`
+# (the official automation-tasks page), a floating "批量管理" drawer appears.
+# It calls the official remote schedule catalog/delete only; no vendor bytes are copied
+# or patched. No config keys.
+- insert:
+    - id: schedule-batch
+      name: 'dsh-schedule-batch'

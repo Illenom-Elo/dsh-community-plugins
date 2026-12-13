@@ -1,0 +1,41 @@
+{
+  "name": "dsh-archive-manager",
+  "version": "0.3.0",
+  "description": "归档对话管理插件：DSH 官方只有 workspace.archiveSession（归档）而没有任何查看/恢复/删除入口（unarchive 仅存在于注释悬空承诺）；本插件补齐「归档对话」侧栏面板（列表＋恢复＋删除）、/api/archive-manager 路由与 archived_session_list／archived_session_restore／archived_session_delete 模型工具；恢复＝取消归档走 WorkspaceRegistry 自身操作队列＋setState（与官方 archiveSession 同条写链），删除＝回收站式（会话目录整移 ~/.dsh/trash/sessions/，可手动恢复，绝不不可逆删除）；二轮（2026-10-05 用户实机点验报障后修）删除改**墓碑式**：只移目录、归档 id 留在集合里继续隐藏侧栏（摘掉它会让客户端那份冷会话旧摘要重新冒回工作区列表），面板改按「日志是否还在磁盘上」分档，缺日志的进 data.missingLog 披露回收站原路径；投影缓存改按文件名 <sessionId>.json 命中。",
+  "icon": "icon.svg",
+  "type": "module",
+  "main": "lib/host.js",
+  "exports": {
+    ".": "./lib/host.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.0-rc.2"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh": ">=0.2.0-rc.2"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md"
+  ],
+  "license": "MIT",
+  "author": "dsh",
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh": {
+      "optional": true
+    }
+  }
+}

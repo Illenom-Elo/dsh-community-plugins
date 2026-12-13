@@ -1,0 +1,6 @@
+# dsh-permission-colors bundle patch: one dual-face row (host no-op + dsh.client browser half).
+# All behaviour lives in the client half (DOM tagging + injected CSS); the host half only keeps
+# the Loader entry valid. No config keys.
+- insert:
+    - id: permission-colors
+      name: 'dsh-permission-colors'

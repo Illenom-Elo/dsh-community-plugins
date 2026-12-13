@@ -1,0 +1,16 @@
+# dsh-quota-guard bundle patch: inserts the host plugin row into the profile
+# roster. Node half only (exports "."), no browser half. Defaults shown here
+# are the ones this deployment wants: the token-plan 误报面 ＝ QUOTA 码 ×
+# qwen-token-plan provider；30 次轮内退避（1s→30s，抖动 0.2）后用尽放行终态。
+- insert:
+    - id: quota-guard
+      name: dsh-quota-guard
+      config:
+        codes:
+          - QUOTA
+        providers:
+          - qwen-token-plan
+        maxRetries: 30
+        initialDelayMs: 1000
+        maxDelayMs: 30000
+        jitterRatio: 0.2
